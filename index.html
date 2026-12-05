@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tight Ship | Help every client run a tight ship</title>
+<meta name="description" content="Tight Ship helps accountants and financial advisers see where a business owner's affairs could be better protected and better structured, and get it sorted.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23FF7A1A'/%3E%3Cpath d='M14 38 H50 L44 48 H20 Z' fill='%230F2A3D'/%3E%3Cpath d='M32 14 V34' stroke='%230F2A3D' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 16 L46 32 H32 Z' fill='%230F2A3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: navy masthead with the promise and two doors (accounting firms, financial advisers), plus Agent Q. Each door opens its own page of light bands. One orange accent, used for the mark and the calls to act only. */
+:root {
+  --navy: #0F2A3D;
+  --navy-line: #36536A;
+  --ground: #F4F6F8;
+  --card: #FFFFFF;
+  --line: #D5DEE5;
+  --ink: #0F2A3D;
+  --ink-soft: #3A4F60;
+  --on-navy: #F4F6F8;
+  --on-navy-soft: #C9D6E0;
+  --teal: #1F6F8B;
+  --teal-wash: #E3EEF3;
+  --teal-line: #B9D2DD;
+  --orange: #FF7A1A;
+  --orange-soft: #FFB37A;
+  --draft: #FFF3C4;
+  --draft-ink: #5A4300;
+  --display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --body: Inter, 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+}
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.1; }
+h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--teal); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+
+
+.mast { background: var(--navy); color: var(--on-navy); }
+.nav { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; padding-block: 22px; }
+.brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.03em; color: var(--on-navy); text-decoration: none; }
+.navlinks { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.navlinks a { color: var(--on-navy-soft); text-decoration: none; font-weight: 500; padding-block: 4px; border-bottom: 2px solid transparent; }
+.navlinks a:hover { color: var(--on-navy); }
+.navlinks a[aria-current="page"] { color: var(--on-navy); border-bottom-color: var(--orange); }
+.btn { display: inline-block; background: var(--orange); color: var(--navy); font-weight: 600; text-decoration: none; padding: 13px 20px; border-radius: 10px; }
+.btn.dark { background: var(--navy); color: var(--on-navy); }
+.hero { display: flex; flex-direction: column; gap: 22px; padding-block: 40px 56px; }
+.hero h1 { font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1; letter-spacing: -0.04em; }
+.hero p { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--on-navy-soft); max-width: 40em; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 26px; color: var(--on-navy-soft); font-size: 0.98rem; list-style: none; margin: 0; padding: 0; }
+
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.door { background: #17384C; border: 1px solid var(--navy-line); border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 10px; color: var(--on-navy); text-decoration: none; min-width: 0; }
+.door:hover { border-color: var(--orange); }
+.door .label { color: var(--orange-soft); }
+.door h2 { font-size: 1.6rem; }
+.door p { font-size: 1.02rem; color: var(--on-navy-soft); max-width: none; }
+.door .go { margin-top: 6px; font-weight: 600; color: var(--orange); }
+
+section .wrap { padding-block: 52px 8px; display: flex; flex-direction: column; gap: 24px; }
+.lead { font-size: 1.12rem; color: var(--ink-soft); max-width: 44em; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card p, .card li { color: var(--ink-soft); font-size: 1rem; }
+.card ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+.group { color: var(--teal); }
+.step { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--teal); }
+
+.sample { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.sample-head { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: baseline; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.sample-head strong { font-family: var(--display); font-size: 1.25rem; letter-spacing: -0.02em; }
+.sample-head span { color: var(--ink-soft); font-size: 0.92rem; }
+.row { display: grid; grid-template-columns: 150px 1fr; gap: 6px 20px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .who { font-weight: 600; }
+.row .who small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.88rem; }
+.row .lines p { color: var(--ink-soft); }
+.row .lines .label { color: var(--teal); display: block; margin-bottom: 2px; }
+@media (max-width: 620px) { .row { grid-template-columns: 1fr; } }
+
+.band { background: var(--navy); color: var(--on-navy); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 18px; }
+.band .label { color: var(--orange-soft); }
+.band h2 { font-size: clamp(1.5rem, 3.4vw, 1.9rem); }
+.band .cell { border: 1px solid var(--navy-line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.band .cell p { color: var(--on-navy-soft); font-size: 1rem; }
+.note { background: var(--teal-wash); border: 1px solid var(--teal-line); border-radius: 14px; padding: 20px 24px; color: #17384C; }
+.stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.stages li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stages b { font-family: var(--display); font-size: 1.1rem; }
+.stages span { color: var(--ink-soft); font-size: 0.95rem; }
+.split { display: flex; flex-wrap: wrap; gap: 20px; }
+.split > * { flex: 1 1 340px; min-width: 0; }
+.cta { background: var(--orange); color: var(--navy); border-radius: 18px; padding: 36px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+.cta h2 { max-width: 14em; }
+.cta .contact { display: flex; flex-direction: column; gap: 8px; }
+.cta .addr { font-family: var(--display); font-weight: 600; font-size: 1.25rem; user-select: all; }
+footer .wrap { padding-block: 28px 56px; color: #4A6072; font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+[hidden]{display:none!important}
+img{max-width:100%}
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: var(--navy); }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#FF7A1A"></rect>
+        <path d="M14 38 H50 L44 48 H20 Z" fill="#0F2A3D"></path>
+        <path d="M32 14 V34" stroke="#0F2A3D" stroke-width="4" stroke-linecap="round"></path>
+        <path d="M32 16 L46 32 H32 Z" fill="#0F2A3D"></path>
+      </svg>
+      Tight Ship
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#accountants" data-nav="accountants">Accounting firms</a>
+      <a href="#advisers" data-nav="advisers">Financial advisers</a>
+      <a href="#agent-q" data-nav="agent-q">Agent Q</a>
+      <a class="btn" href="#walkthrough">Book a walkthrough</a>
+    </nav>
+  </div>
+
+  <!-- HOME -->
+  <div class="wrap hero" data-view="home">
+    <h1>Help every client<br>run a tight ship.</h1>
+    <p>Tight Ship helps accountants and financial advisers see where a business owner's affairs could be better protected and better structured, and get it sorted.</p>
+    <div class="doors">
+      <a class="door" href="#accountants">
+        <span class="label">Accounting firms</span>
+        <h2>See it in the books</h2>
+        <p>Our technology reads the client data your firm already looks after and shows you, client by client, what may be worth raising.</p>
+        <span class="go">For accounting firms</span>
+      </a>
+      <a class="door" href="#advisers">
+        <span class="label">Financial advisers</span>
+        <h2>Structure the risk</h2>
+        <p>One workflow from the first meeting to finished advice: ownership, cover sized with its working shown, and the documents your clients read.</p>
+        <span class="go">For financial advisers</span>
+      </a>
+      <a class="door" href="#agent-q">
+        <span class="label">Agent Q</span>
+        <h2>Ask Q</h2>
+        <p>The agent inside Tight Ship. It reads the documents, does the working and shows you where every figure came from.</p>
+        <span class="go">Meet Agent Q</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ACCOUNTANTS hero -->
+  <div class="wrap hero" data-view="accountants">
+    <span class="label" style="color:var(--orange-soft)">For accounting firms</span>
+    <h1>Your clients listen<br>to you first.</h1>
+    <p>See where each client's affairs could be better structured, from what their books show. You raise it; the right specialist takes it from there.</p>
+    <ul class="facts">
+      <li>Facts, not advice</li>
+      <li>Reads Xero, keeps nothing</li>
+      <li>The client agrees before anyone is introduced</li>
+    </ul>
+  </div>
+
+  <!-- ADVISERS hero -->
+  <div class="wrap hero" data-view="advisers">
+    <span class="label" style="color:var(--orange-soft)">For financial advisers</span>
+    <h1>From the first meeting<br>to finished advice.</h1>
+    <p>The Tight Ship workflow helps you structure business risk for an owner: who owns what, what the business would lose, the cover that answers it, and the documents that record it.</p>
+    <ul class="facts">
+      <li>You own the advice</li>
+      <li>Every figure shows its working</li>
+      <li>Insurers in name order, never ranked</li>
+    </ul>
+  </div>
+
+  <!-- AGENT Q hero -->
+  <div class="wrap hero" data-view="agent-q">
+    <span class="label" style="color:var(--orange-soft)">Agent Q</span>
+    <h1>Tight Ship finds it.<br>Q fixes it.</h1>
+    <p>Q is the agent inside Tight Ship. Ask it to read a document, size a cover or explain a figure, and it shows the working and the source every time.</p>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== ACCOUNTANTS ===== -->
+<div data-view="accountants">
+<section>
+  <div class="wrap">
+    <video class="film" src="tight-ship-accountants.mp4" poster="tight-ship-accountants.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Silent video, 30 seconds: how Tight Ship works for an accounting firm"></video>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>The time you do not have</h2>
+    <p class="lead">Business owners take their accountant's word before anyone else's. What most firms lack is the time to look across every client and ask how each one is set up. Tight Ship does the looking. It reads the books you already look after and gives you one plain page per client, so the conversation starts with you.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you see for each client</h2>
+    <p class="lead">Everything found is sorted into three groups. Each line states what the books show and the question it raises. Nothing more.</p>
+    <div class="grid3">
+      <div class="card">
+        <span class="label group">Protect</span>
+        <h3>Is the business covered if something happens to an owner?</h3>
+        <ul>
+          <li>Two or more owners, or sizeable loans, and no life insurer paid in the last 12 months</li>
+          <li>One working owner carrying the profit</li>
+          <li>ACC levies paid, and whether CoverPlus Extra has been looked at</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label group">Streamline</span>
+        <h3>What goes out every month, and is anyone watching it?</h3>
+        <ul>
+          <li>Every regular payment and what it costs a year</li>
+          <li>Rent paid, and when the lease is next up for review</li>
+          <li>A staff health scheme, and when it was last looked at</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label group">Structure</span>
+        <h3>Is it set up and recorded the right way?</h3>
+        <ul>
+          <li>How insurance premiums are coded, and the tax treatment</li>
+          <li>Payments where it is not clear what they are for</li>
+          <li>Facts missing from the books</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sample" aria-label="Sample of the client review, with invented clients">
+      <div class="sample-head"><strong>Your client review</strong><span>Sample. The clients and figures are invented.</span></div>
+      <div class="row">
+        <div class="who">Client A<small>Company, 2 owners</small></div>
+        <div class="lines"><p><span class="label">Protect</span>Paid ACC levies of $5,200 in the last 12 months, in 4 instalments. Also paid a life insurer $4,104. Whether CoverPlus Extra has been looked at may be worth asking. How this is structured may be worth a review.</p></div>
+      </div>
+      <div class="row">
+        <div class="who">Client B<small>Company, 2 owners</small></div>
+        <div class="lines"><p><span class="label">Protect</span>Loans of $420,000. No payment to a life insurer found in the last 12 months. Whether the owners have personally guaranteed the loans may be worth asking. How this is structured may be worth a review.</p></div>
+      </div>
+      <div class="row">
+        <div class="who">Client C<small>Company, 3 owners</small></div>
+        <div class="lines"><p><span class="label">Protect</span>An owner's current account is overdrawn by $95,000, so the owner owes the company. No payment to a life insurer found in the last 12 months. Whether there is cover to repay it may be worth asking.</p></div>
+      </div>
+    </div>
+
+    <p class="note"><strong>What it does not do.</strong> It gives no advice and no verdict. It sees what a business spends, not what cover a person holds, and cover paid personally does not show at all. So every line means "ask the question".</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Sign in to Xero from your practice login and Tight Ship does the rest.</p>
+    <div class="grid4">
+      <div class="card"><span class="step">1</span><h3>Sign in to Xero</h3><p>From your practice's own Xero login, on Xero's own page. We never see your password.</p></div>
+      <div class="card"><span class="step">2</span><h3>Tight Ship does the rest</h3><p>It reads the books of the clients you choose and checks them. Nothing to export, nothing to install.</p></div>
+      <div class="card"><span class="step">3</span><h3>See where the gaps might be</h3><p>One entry per client, with what the books show and the questions it raises.</p></div>
+      <div class="card"><span class="step">4</span><h3>Have the conversation</h3><p>You walk in with something specific to talk about. You choose which clients, and how.</p></div>
+    </div>
+    <p class="lead">Tight Ship is opening to a small number of pilot firms first. Ask us for an invitation.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <span class="label">After the conversation</span>
+        <h2>The right specialist takes it from there.</h2>
+      </div>
+      <div class="grid3">
+        <div class="cell"><h3>The client decides</h3><p>Where a question needs a licensed financial adviser, you ask the client first. Only a client who agrees is introduced.</p></div>
+        <div class="cell"><h3>One client, with the facts</h3><p>That one client goes to the adviser with what the books showed already in place, so nobody starts from a blank page.</p></div>
+        <div class="cell"><h3>Work comes back to you</h3><p>A review often needs a current valuation, a shareholder agreement, or a change to how something is coded or owned. Those come back as questions for the accountant.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Your clients' data</h2>
+    <div class="split">
+      <div class="card"><h3>Read, checked and not kept</h3><p>A client's books are read, checked and dropped. We keep counts, and the clients who agreed to an introduction. Nothing else.</p></div>
+      <div class="card"><h3>No introduction without a yes</h3><p>A client is handed to an adviser only when you choose that client and record that they agreed, with the date.</p></div>
+      <div class="card"><h3>Only that client</h3><p>Nothing about a client who has not agreed is passed on. The adviser never sees your list.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== ADVISERS ===== -->
+<div data-view="advisers">
+<section>
+  <div class="wrap">
+    <video class="film" src="tight-ship-advisers.mp4" poster="tight-ship-advisers.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Silent video, 30 seconds: the Tight Ship workflow for a financial adviser"></video>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>One workflow for business risk</h2>
+    <p class="lead">Business risk advice is slow because the facts live in five places: the companies register, the accounts, the shareholder agreement, the policy schedules and the owner's head. Tight Ship brings them into one file and takes you through it in order.</p>
+    <ol class="stages" aria-label="The five stages of managing a risk">
+      <li><b>Identify</b><span>Who owns the business, who it depends on, what it owes</span></li>
+      <li><b>Assess</b><span>What each risk would cost, with the working shown</span></li>
+      <li><b>Treat</b><span>The cover and the structure you recommend</span></li>
+      <li><b>Record</b><span>The documents the client reads and keeps</span></li>
+      <li><b>Review</b><span>Looked at again each year</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What it does for you</h2>
+    <div class="grid3">
+      <div class="card"><span class="label group">The facts</span><h3>Start with what is already known</h3><ul><li>Owners and shareholdings from the companies register</li><li>Figures read from the financial statements or from Xero</li><li>Shareholder agreements and policy schedules read for you</li></ul></div>
+      <div class="card"><span class="label group">The working</span><h3>Cover sized, and you can show how</h3><ul><li>Key person, buy-sell and business debt</li><li>Personal cover for each owner, and ACC</li><li>Your own figure wherever you want one, with your reason recorded</li></ul></div>
+      <div class="card"><span class="label group">The documents</span><h3>Written for the client to read</h3><ul><li>Business Risk Plan</li><li>Summary of Financial Need</li><li>Statement of Advice, in your firm's name</li></ul></div>
+    </div>
+    <p class="note"><strong>You own the advice.</strong> Tight Ship gives no advice of its own. It shows facts and working, lists insurers in name order and preselects nothing. Where something is not known yet, it says so and marks it for you. The documents carry your firm's name, not ours.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <span class="label">With your accounting firms</span>
+        <h2>Clients arrive with the facts already in place.</h2>
+      </div>
+      <div class="grid3">
+        <div class="cell"><h3>Bring your accountants in</h3><p>An adviser firm on Tight Ship can offer the client review to the accounting firms it already works with.</p></div>
+        <div class="cell"><h3>Only clients who agreed</h3><p>You see a client when the accountant has raised it and the client has said yes. Never the accountant's list.</p></div>
+        <div class="cell"><h3>No blank page</h3><p>The business, its figures and what the books showed are in the file when you open it. This link is being built now.</p></div>
+      </div>
+    </div>
+    <div class="split">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2>Where things stand</h2>
+        <p class="lead">The adviser side is in testing ahead of launch. If you would like to see it, get in touch.</p>
+        <p><a class="btn dark" href="https://app.tightship.nz">Adviser sign in</a></p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== AGENT Q ===== -->
+<div data-view="agent-q">
+<section>
+  <div class="wrap">
+    <h2>What Q does</h2>
+    <div class="grid3">
+      <div class="card"><span class="label group">Reads</span><h3>The documents you would otherwise retype</h3><p>Financial statements, shareholder agreements and policy schedules. Each value comes back with the words it was read from, for you to check.</p></div>
+      <div class="card"><span class="label group">Works it out</span><h3>Sizing, with every step shown</h3><p>Ask how a figure was reached and Q shows the rule, the inputs and the arithmetic. Nothing arrives as a bare number.</p></div>
+      <div class="card"><span class="label group">Knows its limits</span><h3>"Not known yet" is an answer</h3><p>Q does not guess and does not give advice. Where a fact is missing it says so, and the decision stays with you.</p></div>
+    </div>
+    <p class="note"><strong>Names stay hidden.</strong> Before a document is read, names and identifying details are replaced with codes where they can be, and put back only on your screen.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="split">
+      <div class="card">
+        <span class="label group">Inside Tight Ship</span>
+        <h3>Q is built in</h3>
+        <p>In the adviser workflow, Q is there at each step: reading what you upload, checking figures against each other and drafting wording for you to edit.</p>
+      </div>
+      <div class="card">
+        <span class="label group">On its own</span>
+        <h3>Q in the tools you already use</h3>
+        <p>Q will also be offered by itself, as a connector you plug into an AI assistant such as Claude, so you can ask it sizing questions from where you already work. This is being built.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ===== HOME body ===== -->
+<div data-view="home">
+<section>
+  <div class="wrap">
+    <h2>One piece of work, shared properly</h2>
+    <p class="lead">The accountant sees it first, in the books. The adviser works out what it means and what to do. The client gets it in writing. Tight Ship carries the facts from one to the next, and only with the client's say-so.</p>
+    <ol class="stages" aria-label="The five stages of managing a risk">
+      <li><b>Identify</b><span>The accountant, from the books</span></li>
+      <li><b>Assess</b><span>The adviser, with the working shown</span></li>
+      <li><b>Treat</b><span>Adviser, accountant and lawyer</span></li>
+      <li><b>Record</b><span>Written down for the client</span></li>
+      <li><b>Review</b><span>Looked at again each year</span></li>
+    </ol>
+  </div>
+</section>
+</div>
+
+<section id="walkthrough">
+  <div class="wrap" style="padding-bottom:40px">
+    <div class="cta">
+      <h2>See it on an invented firm first.</h2>
+      <div class="contact">
+        <span>Email to book a walkthrough</span>
+        <a class="addr" href="mailto:tom@tightship.nz" style="color:inherit;text-decoration:none">tom@tightship.nz</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tight Ship · tightship.nz</span>
+    <span>A product of iaskq</span>
+    <span>New Zealand</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var views = ['home', 'accountants', 'advisers', 'agent-q'];
+  function show() {
+    var h = (location.hash || '').replace('#', '');
+    var jump = h === 'walkthrough';
+    var view = views.indexOf(h) >= 0 ? h : (jump ? (document.body.getAttribute('data-current') || 'home') : 'home');
+    document.body.setAttribute('data-current', view);
+    document.querySelectorAll('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (jump) { var w = document.getElementById('walkthrough'); if (w) w.scrollIntoView(); }
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
