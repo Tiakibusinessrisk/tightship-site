@@ -117,6 +117,17 @@ img{max-width:100%}
 .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } .portrait { max-width: 280px; } }
 footer a { color: inherit; }
+.veil { background: var(--navy); color: var(--on-navy); border-radius: 16px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.veil-copy { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.veil-copy h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
+.veil-copy p { color: var(--on-navy-soft); }
+.veil-copy p strong { color: var(--on-navy); }
+.veil-demo { background: #17384C; border: 1px solid var(--navy-line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.veil-demo .label { color: var(--on-navy-soft); display: block; margin-bottom: 4px; }
+.veil-demo p { font-size: 1.05rem; overflow-wrap: anywhere; }
+.veil-demo code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(255, 122, 26, 0.16); color: var(--orange-soft); padding: 2px 6px; border-radius: 4px; }
+.veil-demo small { color: var(--on-navy-soft); }
+@media (max-width: 760px) { .veil { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -428,6 +439,34 @@ footer a { color: inherit; }
     </div>
   </div>
 </section>
+<section id="data">
+  <div class="wrap">
+    <h2>How we handle client data</h2>
+    <p class="lead">Advisers and accountants hold some of the most private information a business owner has. Protecting it is the first job of the platform, not a feature added later.</p>
+    <div class="veil">
+      <div class="veil-copy">
+        <span class="label" style="color:var(--orange-soft)">Veil, our privacy layer</span>
+        <h3>The AI model works on codes, not on your client.</h3>
+        <p>Before a document is read by an AI model, Veil replaces names and identifying details with codes. The names the platform already holds, such as the company, its directors, shareholders and trusts, are always replaced. The real details are put back on our side, for your screen only.</p>
+        <p><strong>If Veil cannot protect a document, the document is not sent.</strong></p>
+      </div>
+      <div class="veil-demo" aria-label="Example with an invented person and company">
+        <div><span class="label">What you see</span><p><b>Jordan Sample</b> owes <b>$185,000</b> to <b>Harbour Joinery Ltd</b></p></div>
+        <div><span class="label">What the AI model sees</span><p><code>PERSON_1</code> owes <code>AMT_1</code> to <code>ORG_1</code></p></div>
+        <small>Invented example.</small>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="label group">Your firm only</span><h3>Nobody else sees your clients</h3><p>Each firm sees its own clients and no one else's. That wall is enforced in the database and tested by trying to break it.</p></div>
+      <div class="card"><span class="label group">Accounting firms</span><h3>Read, checked and not kept</h3><p>A client's books are read, checked and dropped. A client reaches an adviser only after that client has agreed, and only that client.</p></div>
+      <div class="card"><span class="label group">Nothing in the logs</span><h3>Errors say what failed, never what a document said</h3><p>Document text and client details are kept out of logs and error reports.</p></div>
+      <div class="card"><span class="label group">Where it is held</span><h3>Named suppliers, named countries</h3><p>Client information is held on services hosted in Australia and the United States. The AI service is Anthropic. Every supplier is listed in the privacy statement an adviser's clients see.</p></div>
+      <div class="card"><span class="label group">Your clients' rights</span><h3>See it, correct it, delete it</h3><p>Under the Privacy Act 2020 a client can ask their adviser to see, correct or delete what is held. Information is kept for 7 years after the relationship ends.</p></div>
+      <div class="card"><span class="label group">Before real clients</span><h3>An independent security review</h3><p>The platform is tested with invented clients only until an independent security review is complete.</p></div>
+    </div>
+    <p class="note"><strong>What codes do not do.</strong> Replacing names with codes limits what an AI provider can see. It does not make a document anonymous, and we do not claim it does.</p>
+  </div>
+</section>
 <section>
   <div class="wrap">
     <h2>What we hold to</h2>
@@ -474,6 +513,7 @@ footer a { color: inherit; }
   <div class="wrap">
     <span>Tight Ship BRP · tightship.nz</span>
     <span><a href="#about">About</a></span>
+    <span><a href="#about" data-jump="data">Client data</a></span>
     <span>A product of iaskq</span>
     <span>New Zealand</span>
   </div>
@@ -492,8 +532,10 @@ footer a { color: inherit; }
       if (a.getAttribute('data-nav') === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (jump) { var w = document.getElementById('walkthrough'); if (w) w.scrollIntoView(); }
+    if (window.__jump) { var d = document.getElementById(window.__jump); window.__jump = null; if (d) { d.scrollIntoView(); return; } }
     else window.scrollTo(0, 0);
   }
+  document.querySelectorAll('[data-jump]').forEach(function (l) { l.addEventListener('click', function () { window.__jump = l.getAttribute('data-jump'); if (location.hash === '#about') { setTimeout(show, 0); } }); });
   window.addEventListener('hashchange', show);
   show();
 })();
