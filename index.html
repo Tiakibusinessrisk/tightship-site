@@ -110,6 +110,13 @@ footer .wrap { padding-block: 28px 56px; color: #4A6072; font-size: 0.95rem; dis
 [hidden]{display:none!important}
 img{max-width:100%}
 .film { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--line); background: var(--navy); }
+.about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.about-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.portrait { aspect-ratio: 4 / 5; max-width: 100%; border-radius: 16px; background: var(--navy); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.portrait span { font-family: var(--display); font-weight: 700; font-size: 4rem; letter-spacing: -0.04em; color: var(--orange); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); } .portrait { max-width: 280px; } }
+footer a { color: inherit; }
 </style>
 </head>
 <body>
@@ -128,6 +135,7 @@ img{max-width:100%}
       <a href="#accountants" data-nav="accountants">Accounting firms</a>
       <a href="#advisers" data-nav="advisers">Financial advisers</a>
       <a href="#agent-q" data-nav="agent-q">Agent Q</a>
+      <a href="#about" data-nav="about">About</a>
       <a class="btn" href="#walkthrough">Book a walkthrough</a>
       <a class="signin" href="sample/">Sample review</a>
       <a class="signin" href="https://app.tightship.nz">Adviser sign in</a>
@@ -189,6 +197,12 @@ img{max-width:100%}
     <span class="label" style="color:var(--orange-soft)">Agent Q</span>
     <h1>Tight Ship finds it.<br>Q fixes it.</h1>
     <p>Q is the agent inside Tight Ship. Ask it to read a document, size a cover or explain a figure, and it shows the working and the source every time.</p>
+  </div>
+  <!-- ABOUT hero -->
+  <div class="wrap hero" data-view="about">
+    <span class="label" style="color:var(--orange-soft)">About</span>
+    <h1>Built by someone<br>who despises admin.</h1>
+    <p>Tight Ship is made in Christchurch, New Zealand, by a financial adviser who got tired of the paperwork standing between a business owner and good advice.</p>
   </div>
 </header>
 
@@ -395,6 +409,34 @@ img{max-width:100%}
 </section>
 </div>
 
+<!-- ===== ABOUT ===== -->
+<div data-view="about">
+<section>
+  <div class="wrap">
+    <div class="about">
+      <div class="portrait" role="img" aria-label="Photo of Tom Meates to come"><span>TM</span></div>
+      <div class="about-text">
+        <h2>Tom Meates, founder</h2>
+        <p class="lead">Tom is a New Zealand financial adviser who works with business owners on business risk: what happens to a company, its owners and their families if an owner dies or cannot work.</p>
+        <p class="lead">He started building because he could not stand the admin that eats a professional's day. The fact-finding, the retyping and the document writing were taking the hours that should have gone to the client. So he taught himself to build, and designs and builds Tight Ship himself.</p>
+        <p class="lead">He takes the guard rails seriously. Software should make the work faster and better written, and never less correct. The judgement stays with the professional.</p>
+        <p class="lead">Tight Ship is a product of iaskq.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>What we hold to</h2>
+    <div class="grid3">
+      <div class="card"><span class="label group">Facts, not advice</span><h3>The software never advises</h3><p>It shows what was found, the working and the question it raises. The accountant raises it and the adviser gives the advice.</p></div>
+      <div class="card"><span class="label group">Client data</span><h3>Read, checked and not kept</h3><p>We keep as little as the job allows, and nothing about a client moves anywhere without that client's say-so.</p></div>
+      <div class="card"><span class="label group">Plain words</span><h3>If you have to guess, we got it wrong</h3><p>Every screen and every document is written to be followed the first time, by a busy person.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
 <!-- ===== HOME body ===== -->
 <div data-view="home">
 <section>
@@ -428,6 +470,7 @@ img{max-width:100%}
 <footer>
   <div class="wrap">
     <span>Tight Ship · tightship.nz</span>
+    <span><a href="#about">About</a></span>
     <span>A product of iaskq</span>
     <span>New Zealand</span>
   </div>
@@ -435,7 +478,7 @@ img{max-width:100%}
 
 <script>
 (function () {
-  var views = ['home', 'accountants', 'advisers', 'agent-q'];
+  var views = ['home', 'accountants', 'advisers', 'agent-q', 'about'];
   function show() {
     var h = (location.hash || '').replace('#', '');
     var jump = h === 'walkthrough';
